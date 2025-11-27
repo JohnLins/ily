@@ -131,6 +131,43 @@
     margin-top: 10px;
     margin-left: -10px;
   }
+
+
+
+  /* ---------------------- */
+/* MOBILE FIXES           */
+/* ---------------------- */
+@media (max-width: 600px) {
+
+  :root {
+    --size: min(85vmin, 620px); /* make flower bigger on small screens */
+  }
+
+  .flower-wrap {
+    width: 90%;
+    height: 90%;
+  }
+
+  /* Keep message on the right side, but fit properly */
+  .message {
+    left: 62%;               /* push it farther right of the stem */
+    top: 60%;                /* adjust position if needed */
+    max-width: 35vw;         /* ensures it never spills off-screen */
+    font-size: 14px;         /* smaller handwriting on mobile */
+    white-space: normal;     /* allow wrapping instead of cutting off */
+    line-height: 1.4;
+  }
+
+  .message img.signature {
+    height: 80px; /* scale signature down */
+  }
+
+  /* Optional: smaller “lily” top animation text on phone */
+  .lily-anim {
+    font-size: 28px;
+  }
+}
+
 </style>
 </head>
 <body>

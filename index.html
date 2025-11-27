@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ily</title>
+<!-- Open Graph (Facebook, etc.) -->
+<meta property="og:title" content="For Lily Chen">
+<meta property="og:description" content="Lily Chen, I love you &lt;3">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="For Lily Chen">
+<meta name="twitter:description" content="Lily Chen, I love you &lt;3">
+
+<style>
+  :root{
+    --bg: #fdf5ec;
+    --petal-shadow: rgba(40,40,60,0.18);
+    --size: min(60vmin, 680px);
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: var(--bg);
+    font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  .stage{
+    width:var(--size);
+    height:var(--size);
+    perspective:1200px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    user-select:none;
+    position: relative; /* for absolutely positioned text */
+  }
+
+  .flower-wrap{
+    width:70%;
+    height:70%;
+    transform-style:preserve-3d;
+    filter: drop-shadow(0 26px 32px rgba(0,0,0,0.25));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    will-change:transform;
+  }
+
+  .flower-scene{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform-style:preserve-3d;
+    position:relative;
+  }
+
+  svg{
+    width:100%;
+    height:100%;
+    overflow:visible;
+    display:block;
+    transform-origin:50% 50%;
+    will-change:transform;
+  }
+
+  .petal{
+    transform-origin:50% 90%;
+    will-change:transform, filter, opacity;
+    filter: drop-shadow(0 10px 16px var(--petal-shadow));
+  }
+
+  .petal.inner{ opacity:0.98; }
+  .petal.outer{ opacity:0.96; }
+
+  .stamen{
+    transform-origin:50% 50%;
+    will-change:transform, opacity;
+  }
+
+  .stem{
+    fill:none;
+    stroke:url(#stemGrad);
+    stroke-width:7;
+    stroke-linecap:round;
+  }
+
+  @keyframes breathe{
+    0% { transform: scale3d(1.00,1.00,1.00); }
+    50%{ transform: scale3d(1.02,1.02,1.02); }
+    100%{ transform: scale3d(1.00,1.00,1.00); }
+  }
+
+  .breath{
+    animation: breathe 7s ease-in-out infinite;
+  }
+
+  /* Handwritten message on the right side of the stem, below the flower */
+  @import url('https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap');
+
+  .message {
+    position: absolute;
+    top: 55%;       /* below the flower head */
+    left: 55%;      /* right side of the stem (stem is centered) */
+    transform: translateY(-10%);
+    max-width: 40%;
+    font-family: "La Belle Aurore", cursive;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #4b3b32;
+    white-space: nowrap;
+  }
+
+  .message span {
+    display: block;
+  }
+
+  /* signature image directly under the last line, aligned with text */
+  .message img.signature {
+    display: block;
+    height: 120px;
+    margin-top: 10px;
+    margin-left: -10px;
+  }
+</style>
+</head>
+<body>
+
+<p class="lily-anim">
+  <span class="char l1">l</span>
+  <span class="char i">i</span>
+  <span class="char l2">l</span>
+  <span class="char y">y</span>
+</p>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap');
+
+  .lily-anim {
+    position: fixed;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "La Belle Aurore", cursive;
+    font-size: 40px;
+    letter-spacing: 0.08em;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    animation: lily-shift 3s infinite ease-in-out;
+  }
+
+  .lily-anim .char {
+    display: inline-block;
+  }
+
+  @keyframes lily-shift {
+    0% {
+      transform: translate(-50%, 0);
+    }
+    30% {
+      transform: translate(-50%, 0);
+    }
+    50% {
+      transform: translate(calc(-50% - 10px), 0);
+    }
+    80% {
+      transform: translate(calc(-50% - 10px), 0);
+    }
+    100% {
+      transform: translate(-50%, 0);
+    }
+  }
+
+  .lily-anim .l1 {
+    animation: lily-l1 3s infinite ease-in-out;
+  }
+
+  @keyframes lily-l1 {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    25% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    45% {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    80% {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="stage">
+  <div class="flower-wrap breath" id="flowerWrap">
+    <div class="flower-scene">
+      <!-- SVG lily -->
+      <svg viewBox="0 0 600 600" id="flowerSVG" aria-label="Blooming white lily">
+        <defs>
+          <!-- soft petal gradient -->
+          <radialGradient id="petalGrad" cx="45%" cy="10%" r="80%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="35%" stop-color="#fffdfb" stop-opacity="1"/>
+            <stop offset="60%" stop-color="#f5f6fb" stop-opacity="0.98"/>
+            <stop offset="100%" stop-color="#e0e3f0" stop-opacity="0.92"/>
+          </radialGradient>
+
+          <!-- warm center stripe -->
+          <linearGradient id="petalStripe" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#fffdf8"/>
+            <stop offset="35%" stop-color="#fbeedf"/>
+            <stop offset="75%" stop-color="#edd9c7"/>
+            <stop offset="100%" stop-color="#e0c4b0"/>
+          </linearGradient>
+
+          <!-- subtle rim / outline -->
+          <linearGradient id="petalRim" x1="0" x2="1">
+            <stop offset="0%" stop-color="rgba(255,245,235,0.08)"/>
+            <stop offset="100%" stop-color="rgba(230,230,240,0.02)"/>
+          </linearGradient>
+
+          <!-- soft blur for back petals -->
+          <filter id="softBlur" x="-40%" width="180%" y="-40%" height="180%">
+            <feGaussianBlur stdDeviation="10" result="b"/>
+            <feBlend in="SourceGraphic" in2="b" mode="screen"/>
+          </filter>
+
+          <!-- inner shadow for depth -->
+          <filter id="innerShadow" x="-40%" y="-40%" width="200%" height="200%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+            <feOffset dx="0" dy="6" result="offset"/>
+            <feComposite in="offset" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="inner"/>
+            <feColorMatrix values="0 0 0 0 0
+                                   0 0 0 0 0
+                                   0 0 0 0 0
+                                   0 0 0 0.25" in="inner" result="alphaInner"/>
+            <feBlend in="SourceGraphic" in2="alphaInner" mode="normal"/>
+          </filter>
+
+          <!-- stem gradient -->
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2b7e47"/>
+            <stop offset="50%" stop-color="#1f6137"/>
+            <stop offset="100%" stop-color="#134026"/>
+          </linearGradient>
+
+          <!-- Single pointed lily petal, base at origin -->
+          <g id="petalBase">
+            <!-- body -->
+            <path fill="url(#petalGrad)" stroke="url(#petalRim)" stroke-width="0.8"
+              d="
+                M 0 0
+                C 22 -16, 42 -70, 30 -150
+                C 20 -204, 10 -246, 0 -285
+                C -10 -246, -20 -204, -30 -150
+                C -42 -70, -22 -16, 0 0
+                Z" />
+            <!-- inner warm stripe -->
+            <path fill="url(#petalStripe)" opacity="0.9"
+              d="
+                M 0 0
+                C 10 -12, 20 -58, 14 -138
+                C 8 -188, 4 -226, 0 -258
+                C -4 -226, -8 -188, -14 -138
+                C -20 -58, -10 -12, 0 0
+                Z" />
+          </g>
+        </defs>
+
+        <!-- stem -->
+        <g transform="translate(300,300)">
+          <path class="stem"
+            d="
+              M 2 25
+              C -4 80, -6 150, -2 220
+              C 2 290, 0 360, -4 430
+              C -8 500, -4 560, 2 620
+            " />
+        </g>
+
+        <!-- Petal layers (3 outer, 3 inner) sharing same origin -->
+        <g id="backPetals" transform="translate(300,300)"></g>
+        <g id="midPetals"  transform="translate(300,300)"></g>
+
+        <!-- floating anthers -->
+        <g id="stamenGroup" class="stamen" transform="translate(300,300)"></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Your text on the right side of the stem, below the flower -->
+  <div class="message" id="message">
+    <!-- Will be populated by JS -->
+    <span>Loading...</span>
+  </div>
+</div>
+
+<!-- Firebase (modular SDK) -->
+<!-- Replace the version numbers if you want; these are stable CDN links -->
+<script type="module">
+  // Import Firebase modular SDK
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+
+  // --- CONFIG: replace with your real Firebase config ---
+  const firebaseConfig = {
+
+    apiKey: "AIzaSyB-ocPTGY48flTgmn3UloleMVrqMoTbGfs",
+
+    authDomain: "lily-cb7a9.firebaseapp.com",
+
+    projectId: "lily-cb7a9",
+
+    storageBucket: "lily-cb7a9.firebasestorage.app",
+
+    messagingSenderId: "107750447704",
+
+    appId: "1:107750447704:web:1e531ee15375960dbb482d",
+
+    measurementId: "G-80FTLYZJP0"
+
+  };
+
+
+  // ----------------------------------------------------------------
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Firestore path and field you've chosen:
+  const COLLECTION = "thoughts";
+  const DOC_ID     = "lily";
+  const FIELD_NAME = "dates";   // an array of ISO strings
+
+  const messageEl = document.getElementById('message');
+
+  // Utility: nice human formatting
+  function formatRelativeOrDate(iso) {
+    try {
+      const d = new Date(iso);
+      const now = new Date();
+      const diff = (now - d) / 1000; // seconds
+
+      if (diff < 60) return "just now";
+      if (diff < 3600) {
+        const m = Math.floor(diff / 60);
+        return `${m}m ago`;
+      }
+      if (diff < 86400) {
+        const h = Math.floor(diff / 3600);
+        return `${h}h ago`;
+      }
+
+      // Else show human date like "Nov 9 @ 5:12pm"
+      const opts = { month: 'short', day: 'numeric' };
+      const datePart = d.toLocaleDateString(undefined, opts);
+      let hours = d.getHours();
+      const minutes = d.getMinutes().toString().padStart(2, '0');
+      const ampm = hours >= 12 ? 'pm' : 'am';
+      hours = hours % 12 || 12;
+      return `${datePart} @ ${hours}:${minutes}${ampm}`;
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  // Insert into the message element: 4 recent times and the fixed closing line + signature
+  function renderDates(datesArray) {
+    messageEl.innerHTML = ''; // clear
+    if (!datesArray || datesArray.length === 0) {
+      const span = document.createElement('span');
+      span.textContent = "Lily, I thought about u just now";
+      messageEl.appendChild(span);
+    } else {
+      // datesArray assumed ISO strings - sort descending by date
+      const sorted = datesArray.slice().sort((a,b)=> (new Date(b) - new Date(a)));
+      const top4 = sorted.slice(0,4);
+
+      // First line: "Lily, I thought about u X"
+      const firstSpan = document.createElement('span');
+      firstSpan.textContent = `Lily, I thought about u ${formatRelativeOrDate(top4[0] ?? new Date().toISOString())}`;
+      messageEl.appendChild(firstSpan);
+
+      // The rest (up to 3 more lines)
+      for (let i=1; i<top4.length; i++) {
+        const sp = document.createElement('span');
+        sp.textContent = `and ${formatRelativeOrDate(top4[i])}`;
+        messageEl.appendChild(sp);
+      }
+
+      // If there were fewer than 4 recorded moments, pad with friendly text
+      if (top4.length < 4) {
+        const remaining = 4 - top4.length;
+        for (let i=0;i<remaining;i++) {
+          const sp = document.createElement('span');
+          sp.textContent = `and many more times`;
+          messageEl.appendChild(sp);
+          break; // just one filler line
+        }
+      }
+    }
+
+    // final flourish line
+    const last = document.createElement('span');
+    last.textContent = "and so many times in between";
+    messageEl.appendChild(last);
+
+    // signature image (same as you had)
+    const img = document.createElement('img');
+    img.src = "sig.png";
+    img.alt = "";
+    img.className = "signature";
+    messageEl.appendChild(img);
+  }
+
+  // Read doc, return dates array (or [])
+  async function readDates() {
+    const dref = doc(db, COLLECTION, DOC_ID);
+    try {
+      const snap = await getDoc(dref);
+      if (!snap.exists()) return [];
+      const data = snap.data();
+      const arr = data && data[FIELD_NAME] ? data[FIELD_NAME] : [];
+      // Ensure array of strings
+      return Array.isArray(arr) ? arr.map(x=>String(x)) : [];
+    } catch(err) {
+      console.error("readDates error", err);
+      return [];
+    }
+  }
+
+  // Append a new ISO timestamp to the dates array (using arrayUnion)
+  async function appendNow() {
+    const dref = doc(db, COLLECTION, DOC_ID);
+    const iso = new Date().toISOString();
+    try {
+      // If doc doesn't exist, set it with the array
+      const snap = await getDoc(dref);
+      if (!snap.exists()) {
+        // create with a single-element array
+        await setDoc(dref, { [FIELD_NAME]: [iso] });
+      } else {
+        // push new item
+        await updateDoc(dref, { [FIELD_NAME]: arrayUnion(iso) });
+      }
+      return iso;
+    } catch(err) {
+      console.error("appendNow error", err);
+      return null;
+    }
+  }
+
+  // Main flow
+  (async function main(){
+    // Fade in body like original
+    document.body.style.opacity = 0;
+    document.body.style.transition = 'opacity 600ms ease';
+    requestAnimationFrame(()=>{ document.body.style.opacity = 1; });
+
+    // If ?john=true exist, append a new timestamp
+    const params = new URLSearchParams(window.location.search);
+    const shouldAppend = params.get('john') === 'true';
+
+    if (shouldAppend) {
+      // Fire and await append so the newly appended value shows in the read immediately
+      await appendNow();
+    }
+
+    // Now read dates and render the 4 most recent
+    const arr = await readDates();
+    renderDates(arr);
+  })();
+
+</script>
+
+<!-- Flower animation script (untouched, same as your original script) -->
+<script>
+(function(){
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const back = document.getElementById('backPetals');
+  const mid = document.getElementById('midPetals');
+  const stamenGroup = document.getElementById('stamenGroup');
+  const flowerWrap = document.getElementById('flowerWrap');
+
+  const layers = [
+    { g: back, count: 3, z: -50, scale: 1.0,  className: 'petal outer' },
+    { g: mid,  count: 3, z:  40, scale: 1.08, className: 'petal inner' }
+  ];
+
+  const petalPathId = 'petalBase';
+  const petals = [];
+  const anthers = [];
+
+  // Build petals at the same origin (0,0)
+  layers.forEach((layer, li) => {
+    for (let i = 0; i < layer.count; i++) {
+      const use = document.createElementNS(SVG_NS, 'use');
+      use.setAttribute('href', `#${petalPathId}`);
+      use.setAttribute('class', layer.className);
+      use.setAttribute('filter','url(#innerShadow)');
+
+      const g = document.createElementNS(SVG_NS, 'g');
+      g.appendChild(use);
+
+      const offset = (li === 1 ? 60 : 0);  // inner whorl rotated 60°
+      const baseAngle = (360 / layer.count) * i + offset;
+
+      const signedAngle = ((((baseAngle - 90) + 180) % 360) - 180);
+
+      const lengthJitter = 0.93 + Math.random() * 0.12;
+      const widthJitter  = 0.93 + Math.random() * 0.12;
+
+      g.dataset.baseAngle = baseAngle;
+      g.dataset.signedAngle = signedAngle;
+      g.dataset.z = layer.z;
+      g.dataset.layerScale = layer.scale;
+      g.dataset.lengthJitter = lengthJitter;
+      g.dataset.widthJitter  = widthJitter;
+
+      const spreadClosed = 0.12;
+      const initialAngle = signedAngle * spreadClosed;
+
+      g.setAttribute(
+        'transform',
+        `rotate(${initialAngle.toFixed(2)}) `+
+        `scale(${(layer.scale*0.65*widthJitter).toFixed(3)},${(layer.scale*0.65*lengthJitter).toFixed(3)})`
+      );
+
+      const detail = document.createElementNS(SVG_NS, 'use');
+      detail.setAttribute('href', `#${petalPathId}`);
+      detail.setAttribute('fill', 'none');
+      detail.setAttribute('stroke', 'rgba(255,255,255,0.09)');
+      detail.setAttribute('stroke-width', '1');
+      detail.setAttribute('transform', 'translate(0,-12) scale(0.9)');
+      detail.style.mixBlendMode = 'screen';
+      detail.style.opacity = layer.z > 0 ? 0.9 : 0.6;
+      g.appendChild(detail);
+
+      if (layer.z < 0) {
+        use.style.filter = 'url(#softBlur)';
+      }
+
+      petals.push(g);
+      layer.g.appendChild(g);
+    }
+  });
+
+  // Floating anthers
+  const ANTHER_COUNT = 6;
+  for (let i = 0; i < ANTHER_COUNT; i++) {
+    const e = document.createElementNS(SVG_NS, 'ellipse');
+    e.setAttribute('fill', '#8f2b18');
+    e.setAttribute('stroke', '#4c150a');
+    e.setAttribute('stroke-width', '0.9');
+
+    const baseAngle = (360 / ANTHER_COUNT) * i;
+    const radius = 18 + Math.random()*4;
+    const size = 4 + Math.random()*0.8;
+
+    anthers.push({ node: e, baseAngle, radius, size });
+    stamenGroup.appendChild(e);
+  }
+
+  let last = performance.now();
+  let tStart = last;
+
+  function animate(now){
+    const dt = (now - last)*0.001;
+    last = now;
+    const t  = (now - tStart)*0.001;
+
+    const cycle = Math.sin(t * 0.7 - Math.PI/2);
+    const bloomE = 0.1 + 0.8 * ((cycle + 1) / 2);
+
+    const tiltX = 55 - 18 * bloomE + Math.sin(t * 0.5) * 1.0;
+    const tiltY = Math.cos(t * 0.4) * 0.8;
+
+    flowerWrap.style.transform =
+      `rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+
+    const spreadClosed = 0.12;
+    const spreadFactor = spreadClosed + (1 - spreadClosed) * bloomE;
+    const centerAxis = 0;
+
+    petals.forEach((g, idx)=>{
+      const signedAngle = parseFloat(g.dataset.signedAngle);
+      const z = parseFloat(g.dataset.z);
+      const layerScale = parseFloat(g.dataset.layerScale);
+      const lengthJ = parseFloat(g.dataset.lengthJitter);
+      const widthJ  = parseFloat(g.dataset.widthJitter);
+
+      const wobAmp = 0.9;
+      const wob = Math.sin(t*1.4 + idx*1.0)*wobAmp;
+
+      const currentAngle = signedAngle * spreadFactor + centerAxis;
+
+      const fold = (1-bloomE)*(z>0 ? 18 : -8);
+
+      const baseRad = 40;
+      const radOffset = baseRad*(0.2 + 0.8*bloomE);
+      const angRad = currentAngle*Math.PI/180;
+      const tx = Math.sin(angRad)*radOffset*0.6;
+      const ty = -Math.cos(angRad)*radOffset*0.45;
+
+      const scaleX = layerScale*widthJ*(0.9 + bloomE*0.16);
+      const scaleY = layerScale*lengthJ*(0.75 + bloomE*0.35);
+
+      const depthSkew = (z/80)*(1-bloomE)*7;
+
+      g.setAttribute(
+        'transform',
+        `translate(${tx.toFixed(2)},${ty.toFixed(2)}) `+
+        `rotate(${(currentAngle + wob + fold).toFixed(2)}) `+
+        `skewX(${depthSkew.toFixed(2)}) `+
+        `scale(${scaleX.toFixed(3)},${scaleY.toFixed(3)})`
+      );
+    });
+
+    const antherWobAmp = 1.4;
+    anthers.forEach((a, i)=>{
+      const wob = Math.sin(t*1.6 + i*1.0)*antherWobAmp;
+
+      const spreadFactor = 0.4 + bloomE*0.6;
+      const signedAngle = ((((a.baseAngle - 90) + 180) % 360) - 180);
+      const currentAngle = signedAngle * spreadFactor + 90;
+
+      const r = a.radius*(0.3 + bloomE*1.0);
+      const rad = (currentAngle + wob)*Math.PI/180;
+
+      const x = Math.cos(rad)*r*0.9;
+      const y = Math.sin(rad)*r*0.45 - (1-bloomE)*14;
+
+      a.node.setAttribute('cx', x.toFixed(2));
+      a.node.setAttribute('cy', y.toFixed(2));
+      a.node.setAttribute('rx', a.size.toFixed(2));
+      a.node.setAttribute('ry', (a.size*0.55).toFixed(2));
+      a.node.style.opacity = (0.55 + bloomE*0.45).toFixed(2);
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
